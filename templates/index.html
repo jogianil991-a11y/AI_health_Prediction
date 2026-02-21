@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        a {
+            text-decoration: none;
+            color: #4e73df;
+            font-weight: bold;
+        }
+
+        .top-links {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: #e2f0ff;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>AI Health Prediction</h2>
+
+    <div class="top-links">
+        Welcome <b>{{ user }}</b> |
+        <a href="/history">View My History</a> |
+        <a href="/logout">Logout</a>
+    </div>
+
+    <form action="/predict" method="POST">
+
+        <label>Fever</label>
+        <select name="fever">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Cough</label>
+        <select name="cough">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Headache</label>
+        <select name="headache">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Fatigue</label>
+        <select name="fatigue">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Nausea</label>
+        <select name="nausea">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Prediction: {{ result }}</h3>
+        <h4>Confidence: {{ confidence }}%</h4>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

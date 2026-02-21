@@ -1,0 +1,9 @@
+fever,cough,headache,fatigue,nausea,disease
+1,1,1,1,0,Flu
+1,1,0,1,0,Flu
+0,1,1,0,0,Cold
+0,1,0,0,0,Cold
+0,0,1,1,1,Food Poisoning
+0,0,0,1,1,Food Poisoning
+1,0,1,1,0,Flu
+0,1,1,1,0,Cold
